@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="VisionPilot — Agentic Multi-Camera Calibration and Imaging Framework">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a14"/>
+      <stop offset="55%" stop-color="#0c162b"/>
+      <stop offset="100%" stop-color="#091f36"/>
+    </linearGradient>
+    <radialGradient id="lensGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emeraldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="360" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1280" height="360" rx="16" fill="url(#gridPattern)"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#accentBar)"/>
+
+  <!-- Ambient optical glows -->
+  <circle cx="990" cy="180" r="220" fill="url(#lensGlow)"/>
+  <circle cx="240" cy="310" r="170" fill="url(#emeraldGlow)"/>
+
+  <!-- Left Title Block -->
+  <g transform="translate(64, 68)">
+    <!-- Top eyebrow pill -->
+    <rect x="0" y="0" width="236" height="28" rx="14" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#10b981"/>
+    <text x="30" y="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7dd3fc" letter-spacing="1.2">PHYSICAL AI FRAMEWORK</text>
+
+    <!-- Main Title -->
+    <text x="0" y="92" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="60" font-weight="800" fill="#f8fafc" letter-spacing="-1.2">Vision<tspan fill="#38bdf8">Pilot</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="0" y="130" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500" fill="#cbd5e1">Agentic Multi-Camera Calibration &amp; Imaging Framework</text>
+
+    <!-- Technical one-liner -->
+    <text x="0" y="162" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#94a3b8">Closed-loop smartphone camera control grounded in deterministic computer vision,</text>
+    <text x="0" y="182" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#94a3b8">LangGraph state orchestration, CameraX hardware execution, and MCP tooling.</text>
+
+    <!-- Capability Pills -->
+    <g transform="translate(0, 212)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+      <rect x="0" y="0" width="110" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="55" y="18" text-anchor="middle" fill="#38bdf8">LangGraph</text>
+
+      <rect x="122" y="0" width="134" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="189" y="18" text-anchor="middle" fill="#a5b4fc">Deterministic CV</text>
+
+      <rect x="268" y="0" width="116" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="326" y="18" text-anchor="middle" fill="#34d399">CameraX App</text>
+
+      <rect x="396" y="0" width="124" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="458" y="18" text-anchor="middle" fill="#fbbf24">Protocol v1.0</text>
+
+      <rect x="532" y="0" width="106" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="585" y="18" text-anchor="middle" fill="#f472b6">MCP Server</text>
+    </g>
+  </g>
+
+  <!-- Right Optical Reticle & Closed-Loop Graphic -->
+  <g transform="translate(990, 180)">
+    <!-- Outer segmented calibration rings -->
+    <circle cx="0" cy="0" r="134" fill="none" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="12 6"/>
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="82" fill="#071324" stroke="#0ea5e9" stroke-opacity="0.65" stroke-width="2"/>
+    <circle cx="0" cy="0" r="54" fill="none" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <circle cx="0" cy="0" r="24" fill="#0c2640" stroke="#10b981" stroke-width="2"/>
+    <circle cx="0" cy="0" r="5" fill="#38bdf8"/>
+
+    <!-- Crosshair ticks -->
+    <line x1="-148" y1="0" x2="-92" y2="0" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <line x1="92" y1="0" x2="148" y2="0" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <line x1="0" y1="-148" x2="0" y2="-92" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <line x1="0" y1="92" x2="0" y2="148" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+
+    <!-- Framing corner brackets -->
+    <path d="M -165 -115 L -165 -135 L -145 -135" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M 145 -135 L 165 -135 L 165 -115" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M -165 115 L -165 135 L -145 135" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M 145 135 L 165 135 L 165 115" fill="none" stroke="#38bdf8" stroke-width="2"/>
+
+    <!-- Multi-camera node chips around reticle -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">
+      <!-- Top-left node -->
+      <rect x="-228" y="-102" width="96" height="36" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+      <text x="-180" y="-86" text-anchor="middle" fill="#34d399">CAM-01</text>
+      <text x="-180" y="-73" text-anchor="middle" fill="#94a3b8" font-size="9">EV +2 | AF OK</text>
+      <line x1="-132" y1="-84" x2="-96" y2="-56" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+      <!-- Bottom-left node -->
+      <rect x="-228" y="66" width="96" height="36" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="-180" y="82" text-anchor="middle" fill="#7dd3fc">CAM-02</text>
+      <text x="-180" y="95" text-anchor="middle" fill="#94a3b8" font-size="9">dE00 &lt; 6.5</text>
+      <line x1="-132" y1="84" x2="-96" y2="56" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+      <!-- Right telemetry badge -->
+      <rect x="136" y="-22" width="112" height="44" rx="6" fill="#0f172a" stroke="#818cf8" stroke-width="1.2"/>
+      <text x="192" y="-4" text-anchor="middle" fill="#c7d2fe">CLOSED LOOP</text>
+      <text x="192" y="12" text-anchor="middle" fill="#94a3b8" font-size="9">VERIFY -&gt; ACT</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+name: VisionPilot CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend-and-mcp:
+    name: Backend, Protocol, MCP & Simulated Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Sync backend & MCP dependencies
+        run: |
+          uv sync --directory apps/backend --frozen --python 3.12
+          uv sync --directory packages/mcp-server --frozen --python 3.12
+      - name: Lint & typecheck Python
+        run: |
+          uv run --directory apps/backend ruff check src tests
+          uv run --directory apps/backend mypy src
+          uv run --directory packages/mcp-server ruff check src tests
+      - name: Run Python unit & integration tests
+        run: |
+          uv run --directory apps/backend pytest -v
+          uv run --directory packages/mcp-server pytest -v
+          uv run --directory apps/backend pytest ../../tests -v
+      - name: Run simulated end-to-end verification & benchmark
+        run: |
+          uv run --directory apps/backend python ../../scripts/verify_sim.py
+          uv run --directory apps/backend python ../../experiments/run_benchmark.py
+
+  web-and-e2e:
+    name: Web Dashboard Build, Unit Tests & Playwright E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend & frontend dependencies
+        run: |
+          uv sync --directory apps/backend --frozen --python 3.12
+          npm --prefix apps/web ci
+      - name: Lint, typecheck, test, and build frontend
+        run: |
+          npm --prefix apps/web run typecheck
+          npm --prefix apps/web run lint
+          npm --prefix apps/web test
+          npm --prefix apps/web run build
+      - name: Install Playwright Chromium & run simulated E2E tests
+        run: |
+          npx --prefix apps/web playwright install --with-deps chromium
+          bash scripts/run_e2e.sh
+
+  android:
+    name: Native Android CameraX Build & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run Android JUnit tests & assemble debug APK
+        run: ./apps/android/gradlew -p apps/android testDebugUnitTest assembleDebug --no-daemon

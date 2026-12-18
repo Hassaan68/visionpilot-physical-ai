@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visionpilot.dev/schemas/v1/capture-result.schema.json",
+  "title": "CaptureResultPayload",
+  "type": "object",
+  "required": [
+    "command_id",
+    "capture_id",
+    "device_id",
+    "is_simulated",
+    "mime_type",
+    "width",
+    "height",
+    "image_base64",
+    "sha256",
+    "camera_settings",
+    "captured_at_device_utc"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "command_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "capture_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "device_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "is_simulated": { "type": "boolean" },
+    "mime_type": { "type": "string", "enum": ["image/jpeg", "image/png"] },
+    "width": { "type": "integer", "minimum": 64, "maximum": 16384 },
+    "height": { "type": "integer", "minimum": 64, "maximum": 16384 },
+    "image_base64": { "type": "string", "minLength": 16 },
+    "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+    "camera_settings": { "type": "object" },
+    "metadata": { "type": "object" },
+    "captured_at_device_utc": { "type": "string", "format": "date-time" }
+  }
+}

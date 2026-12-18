@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" role="img" aria-label="VisionPilot System Architecture Diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="620" rx="14" fill="url(#archBg)"/>
+
+  <!-- Header -->
+  <text x="40" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">VisionPilot System Architecture</text>
+  <text x="40" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#94a3b8">Verified component boundaries, protocol v1.0.0 WebSocket transport, deterministic CV grounding, and shared authorization policy</text>
+
+  <!-- COLUMN 1: Camera Nodes -->
+  <g transform="translate(36, 94)">
+    <rect x="0" y="0" width="270" height="490" rx="12" fill="#0b1324" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="18" y="28" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399" letter-spacing="0.8">CAMERA NODES</text>
+
+    <!-- Android App Box -->
+    <rect x="16" y="48" width="238" height="194" rx="10" fill="#111d33" stroke="#10b981" stroke-width="1.4"/>
+    <text x="30" y="72" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Android CameraX App</text>
+    <text x="30" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">apps/android (Kotlin + Compose)</text>
+    <g font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">
+      <text x="30" y="114">- CameraX 1.4.1 Preview &amp; Capture</text>
+      <text x="30" y="133">- EV, AF/AE Metering, Zoom, Torch</text>
+      <text x="30" y="152">- Capability Discovery &amp; Gating</text>
+      <text x="30" y="171">- Explicit Foreground User Consent</text>
+      <text x="30" y="190">- OkHttp WS + Backoff Reconnect</text>
+      <text x="30" y="209">- Idempotency &amp; Timeout Handling</text>
+      <text x="30" y="228" fill="#fbbf24">- is_simulated = false</text>
+    </g>
+
+    <!-- Simulator Box -->
+    <rect x="16" y="266" width="238" height="204" rx="10" fill="#111d33" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="30" y="290" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Simulated Camera Adapter</text>
+    <text x="30" y="308" font-family="ui-monospace, monospace" font-size="10.5" fill="#fcd34d">apps/backend/.../simulator</text>
+    <g font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">
+      <text x="30" y="332">- Exact Protocol v1.0.0 Wire Format</text>
+      <text x="30" y="351">- Optical Target Rendering (OpenCV)</text>
+      <text x="30" y="370">- EV, Blur, Zoom, Torch, Noise</text>
+      <text x="30" y="389">- Faults: Disconnect, Timeout,</text>
+      <text x="38" y="406">Unsupported Capabilities</text>
+      <text x="30" y="425">- In-Process &amp; Real TCP WebSocket</text>
+      <text x="30" y="448" fill="#fbbf24">- is_simulated = true (Tagged)</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 2: Backend Core -->
+  <g transform="translate(390, 94)">
+    <rect x="0" y="0" width="500" height="490" rx="12" fill="#0b1324" stroke="#0284c7" stroke-width="1.6"/>
+    <text x="18" y="28" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" letter-spacing="0.8">VISIONPILOT BACKEND (PYTHON 3.12 / FASTAPI)</text>
+
+    <!-- Transport & Auth -->
+    <rect x="18" y="46" width="464" height="74" rx="8" fill="#111d33" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="32" y="68" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Transport &amp; Security Policy</text>
+    <text x="32" y="88" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">WS /ws/devices | WS /ws/events | REST /api/v1/* | Pairing &amp; API Key Auth</text>
+    <text x="32" y="106" font-family="ui-monospace, monospace" font-size="10.5" fill="#7dd3fc">JSON Schema v1.0.0 + Pydantic v2 + SHA-256 + Capability Enforcement</text>
+
+    <!-- Device Service -->
+    <rect x="18" y="136" width="224" height="122" rx="8" fill="#111d33" stroke="#334155" stroke-width="1.2"/>
+    <text x="32" y="158" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Device Orchestration</text>
+    <text x="32" y="176" font-family="ui-monospace, monospace" font-size="10" fill="#38bdf8">devices/service.py</text>
+    <text x="32" y="196" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">- Registry &amp; Heartbeats</text>
+    <text x="32" y="214" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">- Idempotent Command Dispatch</text>
+    <text x="32" y="232" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">- Bounded Concurrency &amp; Timeouts</text>
+    <text x="32" y="250" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">- Multi-Device Sync Spread (ms)</text>
+
+    <!-- Deterministic CV -->
+    <rect x="258" y="136" width="224" height="122" rx="8" fill="#111d33" stroke="#334155" stroke-width="1.2"/>
+    <text x="272" y="158" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Deterministic CV Engine</text>
+    <text x="272" y="176" font-family="ui-monospace, monospace" font-size="10" fill="#34d399">cv/analyzer.py</text>
+    <text x="272" y="196" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">- Laplacian Var, Tenengrad, FFT</text>
+    <text x="272" y="214" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">- Luminance, Skewness, Clipping</text>
+    <text x="272" y="232" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">- RMS Contrast &amp; Immerkaer Noise</text>
+    <text x="272" y="250" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">- Relative Lab dE00 &amp; Ref CIEDE2000</text>
+
+    <!-- LangGraph Agent -->
+    <rect x="18" y="274" width="464" height="106" rx="8" fill="#141833" stroke="#a78bfa" stroke-width="1.3"/>
+    <text x="32" y="296" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">LangGraph StateGraph Agent &amp; Baseline Controllers</text>
+    <text x="32" y="315" font-family="ui-monospace, monospace" font-size="10.5" fill="#c4b5fd">agent/graph.py | agent/tools.py (11 Typed Tools) | agent/policies.py</text>
+    <text x="32" y="337" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Controllers: standard_capture | deterministic_controller | langgraph_agent</text>
+    <text x="32" y="356" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Planners: LiteLLM (server-side keys) or Offline Mock LLM | Cost &amp; Latency Tracking</text>
+    <text x="32" y="373" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">- Hard stops: objective_met, max_iterations, cancelled, no_feasible_action, error_limit</text>
+
+    <!-- Persistence & Reporting -->
+    <rect x="18" y="396" width="464" height="76" rx="8" fill="#111d33" stroke="#334155" stroke-width="1.2"/>
+    <text x="32" y="418" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Persistence, Safe Image Store &amp; Reporting</text>
+    <text x="32" y="438" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">SQLAlchemy Async + SQLite | UUID-Sanitized Image Store (10 MB cap)</text>
+    <text x="32" y="457" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Persisted Traces, Captures, Comparisons | Exports: Markdown, JSON, CSV</text>
+  </g>
+
+  <!-- COLUMN 3: Operator & Client Surfaces -->
+  <g transform="translate(974, 94)">
+    <rect x="0" y="0" width="270" height="490" rx="12" fill="#0b1324" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="18" y="28" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c4b5fd" letter-spacing="0.8">INTERFACES &amp; EVAL</text>
+
+    <!-- Web Dashboard -->
+    <rect x="16" y="48" width="238" height="142" rx="10" fill="#111d33" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="30" y="72" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Next.js 15 Dashboard</text>
+    <text x="30" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#7dd3fc">apps/web (Strict TS + Recharts)</text>
+    <text x="30" y="114" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Live Device Health &amp; Capabilities</text>
+    <text x="30" y="133" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Experiment Start / Cancel / Restart</text>
+    <text x="30" y="152" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Metric Charts &amp; Cross-Device Diff</text>
+    <text x="30" y="171" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Report Downloads (MD / JSON / CSV)</text>
+
+    <!-- MCP Server -->
+    <rect x="16" y="208" width="238" height="128" rx="10" fill="#111d33" stroke="#a78bfa" stroke-width="1.3"/>
+    <text x="30" y="232" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">MCP Server (FastMCP)</text>
+    <text x="30" y="250" font-family="ui-monospace, monospace" font-size="10.5" fill="#c4b5fd">packages/mcp-server (stdio)</text>
+    <text x="30" y="274" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- 10 Validated Camera &amp; CV Tools</text>
+    <text x="30" y="293" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Reuses DeviceService &amp; AuthPolicy</text>
+    <text x="30" y="312" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Zero Shell / Arbitrary Exec Tools</text>
+
+    <!-- Benchmarking -->
+    <rect x="16" y="354" width="238" height="116" rx="10" fill="#111d33" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="30" y="378" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Benchmarking Suite</text>
+    <text x="30" y="396" font-family="ui-monospace, monospace" font-size="10.5" fill="#fcd34d">experiments/run_benchmark.py</text>
+    <text x="30" y="420" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- 3 Controllers x 5 Sim Scenarios</text>
+    <text x="30" y="439" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- JSON, CSV, Report &amp; Charts</text>
+    <text x="30" y="458" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">- Strictly Separated from HW Runs</text>
+  </g>
+
+  <!-- Connectors -->
+  <!-- Android <-> Backend -->
+  <line x1="306" y1="210" x2="390" y2="210" stroke="#10b981" stroke-width="2" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
+  <text x="348" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#6ee7b7">WS v1.0</text>
+  <text x="348" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#94a3b8">LAN Pair</text>
+
+  <!-- Simulator <-> Backend -->
+  <line x1="306" y1="430" x2="390" y2="430" stroke="#f59e0b" stroke-width="2" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+  <text x="348" y="416" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#fcd34d">WS v1.0</text>
+  <text x="348" y="446" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#94a3b8">Sim Mode</text>
+
+  <!-- Backend <-> Web -->
+  <line x1="890" y1="205" x2="974" y2="205" stroke="#38bdf8" stroke-width="2" marker-start="url(#arrowCyan)" marker-end="url(#arrowCyan)"/>
+  <text x="932" y="191" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">REST+WS</text>
+  <text x="932" y="221" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#94a3b8">Zod Typed</text>
+
+  <!-- Backend <-> MCP -->
+  <line x1="890" y1="365" x2="974" y2="365" stroke="#a78bfa" stroke-width="2" marker-start="url(#arrowPurple)" marker-end="url(#arrowPurple)"/>
+  <text x="932" y="351" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#c4b5fd">Direct API</text>
+  <text x="932" y="381" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#94a3b8">Shared Auth</text>
+
+  <!-- Backend <-> Benchmark -->
+  <line x1="890" y1="505" x2="974" y2="505" stroke="#f59e0b" stroke-width="2" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+  <text x="932" y="491" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#fcd34d">Harness</text>
+</svg>

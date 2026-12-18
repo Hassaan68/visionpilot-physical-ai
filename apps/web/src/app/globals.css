@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --vp-bg: #f8fafc;
+  --vp-surface: #ffffff;
+  --vp-surface-alt: #f1f5f9;
+  --vp-border: #e2e8f0;
+  --vp-text: #0f172a;
+  --vp-text-muted: #475569;
+  --vp-accent: #0284c7;
+}
+
+.dark {
+  --vp-bg: #0b1120;
+  --vp-surface: #111827;
+  --vp-surface-alt: #1e293b;
+  --vp-border: #334155;
+  --vp-text: #f8fafc;
+  --vp-text-muted: #94a3b8;
+  --vp-accent: #38bdf8;
+}
+
+body {
+  background-color: var(--vp-bg);
+  color: var(--vp-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.vp-card {
+  background-color: var(--vp-surface);
+  border: 1px solid var(--vp-border);
+  border-radius: 0.75rem;
+}

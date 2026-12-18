@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visionpilot.dev/schemas/v1/command-ack.schema.json",
+  "title": "CommandAckPayload",
+  "type": "object",
+  "required": [
+    "command_id",
+    "status",
+    "executed_at_utc",
+    "duration_ms"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "command_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "status": {
+      "type": "string",
+      "enum": ["succeeded", "failed", "unsupported", "rejected", "timeout"]
+    },
+    "error_code": { "type": ["string", "null"] },
+    "error_message": { "type": ["string", "null"] },
+    "applied_settings": { "type": ["object", "null"] },
+    "capabilities": { "type": ["object", "null"] },
+    "metadata": { "type": "object" },
+    "executed_at_utc": { "type": "string", "format": "date-time" },
+    "duration_ms": { "type": "number", "minimum": 0 }
+  }
+}

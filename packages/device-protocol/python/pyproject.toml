@@ -1,0 +1,16 @@
+[project]
+name = "visionpilot-protocol"
+version = "1.0.0"
+description = "Versioned device communication protocol models and JSON Schema validators for VisionPilot"
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.9.0,<3.0.0",
+  "jsonschema>=4.23.0,<5.0.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/visionpilot_protocol"]

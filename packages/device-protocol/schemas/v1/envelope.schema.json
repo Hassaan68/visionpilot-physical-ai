@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visionpilot.dev/schemas/v1/envelope.schema.json",
+  "title": "VisionPilotProtocolEnvelope",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "message_id",
+    "message_type",
+    "timestamp_utc",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "device.register",
+        "device.registered",
+        "device.heartbeat",
+        "device.heartbeat_ack",
+        "command.request",
+        "command.ack",
+        "capture.result",
+        "preview.frame",
+        "error"
+      ]
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

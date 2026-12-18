@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visionpilot.dev/schemas/v1/device-heartbeat.schema.json",
+  "title": "DeviceHeartbeatPayload",
+  "type": "object",
+  "required": [
+    "device_id",
+    "active_camera_id",
+    "current_settings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "device_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "battery_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+    "thermal_status": { "type": ["string", "null"], "maxLength": 64 },
+    "active_camera_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "current_settings": { "type": "object" }
+  }
+}

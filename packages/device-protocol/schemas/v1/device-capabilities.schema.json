@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visionpilot.dev/schemas/v1/device-capabilities.schema.json",
+  "title": "DeviceCapabilities",
+  "type": "object",
+  "required": [
+    "active_camera_id",
+    "cameras"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "active_camera_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "cameras": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "camera_id",
+          "lens_facing",
+          "exposure_compensation_min",
+          "exposure_compensation_max",
+          "exposure_compensation_step",
+          "zoom_ratio_min",
+          "zoom_ratio_max",
+          "supports_autofocus",
+          "supports_torch",
+          "supported_resolutions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "camera_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "lens_facing": { "type": "string", "enum": ["back", "front", "external"] },
+          "exposure_compensation_min": { "type": "integer", "minimum": -64, "maximum": 0 },
+          "exposure_compensation_max": { "type": "integer", "minimum": 0, "maximum": 64 },
+          "exposure_compensation_step": { "type": "number", "exclusiveMinimum": 0, "maximum": 4.0 },
+          "zoom_ratio_min": { "type": "number", "exclusiveMinimum": 0 },
+          "zoom_ratio_max": { "type": "number", "exclusiveMinimum": 0 },
+          "supports_autofocus": { "type": "boolean" },
+          "supports_torch": { "type": "boolean" },
+          "supported_resolutions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["width", "height"],
+              "additionalProperties": false,
+              "properties": {
+                "width": { "type": "integer", "minimum": 64, "maximum": 16384 },
+                "height": { "type": "integer", "minimum": 64, "maximum": 16384 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

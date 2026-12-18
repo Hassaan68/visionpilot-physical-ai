@@ -1,0 +1,76 @@
+{
+  "patches": [
+    {
+      "patch_name": "synthetic_patch_1",
+      "roi_x_norm": 0.0563,
+      "roi_y_norm": 0.625,
+      "roi_w_norm": 0.1313,
+      "roi_h_norm": 0.1458,
+      "reference_l": 55.148,
+      "reference_a": -0.002,
+      "reference_b": 0.003,
+      "is_certified_reference": false,
+      "reference_source_note": "Digital synthetic patch value (uncertified). Do NOT treat a home-printed chart as a certified colorimetric reference."
+    },
+    {
+      "patch_name": "synthetic_patch_2",
+      "roi_x_norm": 0.2062,
+      "roi_y_norm": 0.625,
+      "roi_w_norm": 0.1313,
+      "roi_h_norm": 0.1458,
+      "reference_l": 55.148,
+      "reference_a": -0.002,
+      "reference_b": 0.003,
+      "is_certified_reference": false,
+      "reference_source_note": "Digital synthetic patch value (uncertified). Do NOT treat a home-printed chart as a certified colorimetric reference."
+    },
+    {
+      "patch_name": "synthetic_patch_3",
+      "roi_x_norm": 0.3563,
+      "roi_y_norm": 0.625,
+      "roi_w_norm": 0.1313,
+      "roi_h_norm": 0.1458,
+      "reference_l": 55.148,
+      "reference_a": -0.002,
+      "reference_b": 0.003,
+      "is_certified_reference": false,
+      "reference_source_note": "Digital synthetic patch value (uncertified). Do NOT treat a home-printed chart as a certified colorimetric reference."
+    },
+    {
+      "patch_name": "synthetic_patch_4",
+      "roi_x_norm": 0.5062,
+      "roi_y_norm": 0.625,
+      "roi_w_norm": 0.1313,
+      "roi_h_norm": 0.1458,
+      "reference_l": 55.148,
+      "reference_a": -0.002,
+      "reference_b": 0.003,
+      "is_certified_reference": false,
+      "reference_source_note": "Digital synthetic patch value (uncertified). Do NOT treat a home-printed chart as a certified colorimetric reference."
+    },
+    {
+      "patch_name": "synthetic_patch_5",
+      "roi_x_norm": 0.6562,
+      "roi_y_norm": 0.625,
+      "roi_w_norm": 0.1313,
+      "roi_h_norm": 0.1458,
+      "reference_l": 55.148,
+      "reference_a": -0.002,
+      "reference_b": 0.003,
+      "is_certified_reference": false,
+      "reference_source_note": "Digital synthetic patch value (uncertified). Do NOT treat a home-printed chart as a certified colorimetric reference."
+    },
+    {
+      "patch_name": "synthetic_patch_6",
+      "roi_x_norm": 0.8063,
+      "roi_y_norm": 0.625,
+      "roi_w_norm": 0.1313,
+      "roi_h_norm": 0.1458,
+      "reference_l": 55.148,
+      "reference_a": -0.002,
+      "reference_b": 0.003,
+      "is_certified_reference": false,
+      "reference_source_note": "Digital synthetic patch value (uncertified). Do NOT treat a home-printed chart as a certified colorimetric reference."
+    }
+  ]
+}

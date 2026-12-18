@@ -1,0 +1,53 @@
+{
+  "benchmark_suite": "visionpilot_simulated_v1",
+  "execution_mode": "simulation",
+  "disclaimer": "All scenarios in this suite execute against VisionPilot's deterministic optical camera simulator. Results do not represent physical Android smartphone hardware validation.",
+  "scenarios": [
+    {
+      "id": "sim_underexposed",
+      "name": "Underexposed Single Camera",
+      "devices": [
+        { "device_id": "bench-underexp-1", "scenario": "underexposed" }
+      ],
+      "objective_preset": "general_calibration",
+      "max_iterations": 6
+    },
+    {
+      "id": "sim_overexposed",
+      "name": "Overexposed Clipped Single Camera",
+      "devices": [
+        { "device_id": "bench-overexp-1", "scenario": "overexposed" }
+      ],
+      "objective_preset": "general_calibration",
+      "max_iterations": 6
+    },
+    {
+      "id": "sim_blurry",
+      "name": "Defocused Single Camera",
+      "devices": [
+        { "device_id": "bench-blurry-1", "scenario": "blurry" }
+      ],
+      "objective_preset": "general_calibration",
+      "max_iterations": 6
+    },
+    {
+      "id": "sim_multi_device_consistency",
+      "name": "Dual-Camera Exposure & Colour Consistency",
+      "devices": [
+        { "device_id": "bench-cam-a", "scenario": "color_variation_a" },
+        { "device_id": "bench-cam-b", "scenario": "color_variation_b" }
+      ],
+      "objective_preset": "multi_camera_consistency",
+      "max_iterations": 6
+    },
+    {
+      "id": "sim_unsupported_hw",
+      "name": "Capability-Constrained Camera (No Torch/AF, Narrow EV)",
+      "devices": [
+        { "device_id": "bench-constrained-1", "scenario": "unsupported_operation" }
+      ],
+      "objective_preset": "general_calibration",
+      "max_iterations": 5
+    }
+  ]
+}

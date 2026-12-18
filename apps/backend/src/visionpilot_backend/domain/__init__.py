@@ -1,0 +1,48 @@
+"""Domain package exports."""
+
+from visionpilot_backend.domain.models import (
+    CaptureRecord,
+    CommandExecutionRecord,
+    ControllerType,
+    CoordinatedCaptureResult,
+    CrossDeviceComparison,
+    CrossDevicePairComparison,
+    DeviceConnectionState,
+    DeviceRecord,
+    ExecutionMode,
+    ExperimentConfig,
+    ExperimentDetail,
+    ExperimentStatus,
+    ExperimentSummary,
+    ImageQualityMetrics,
+    QualityObjective,
+    QualityThresholds,
+    ReferenceColorPatch,
+    StopReason,
+    TraceEvent,
+)
+from visionpilot_backend.domain.objectives import OBJECTIVE_PRESETS, get_objective_preset
+
+__all__ = [
+    "OBJECTIVE_PRESETS",
+    "CaptureRecord",
+    "CommandExecutionRecord",
+    "ControllerType",
+    "CoordinatedCaptureResult",
+    "CrossDeviceComparison",
+    "CrossDevicePairComparison",
+    "DeviceConnectionState",
+    "DeviceRecord",
+    "ExecutionMode",
+    "ExperimentConfig",
+    "ExperimentDetail",
+    "ExperimentStatus",
+    "ExperimentSummary",
+    "ImageQualityMetrics",
+    "QualityObjective",
+    "QualityThresholds",
+    "ReferenceColorPatch",
+    "StopReason",
+    "TraceEvent",
+    "get_objective_preset",
+]

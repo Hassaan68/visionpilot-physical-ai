@@ -16,6 +16,7 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-0284c7.svg" alt="License: MIT"/>
   </a>
+  [![DOI](https://zenodo.org/badge/github/1501425951.svg)](https://doi.org/10.5281/zenodo.25510787)
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12"/>
   <img src="https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/LangGraph-StateGraph-6366f1" alt="LangGraph"/>

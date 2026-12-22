@@ -1,0 +1,22 @@
+cff-version: "1.2.0"
+message: "If you use VisionPilot in your research, please cite the software using the metadata below."
+type: software
+title: "VisionPilot"
+authors:
+  - given-names: "Muhammad"
+    family-names: "Hassaan"
+    orcid: "https://orcid.org/0009-0004-4101-0405"
+repository-code: "https://github.com/Hassaan68/visionpilot-physical-ai"
+license: MIT
+abstract: >-
+  VisionPilot is an experimental framework for camera control and image
+  quality assessment. It combines a Python backend, a simulated camera
+  environment, an Android CameraX client and a web dashboard for studying
+  single-camera acquisition and multi-camera consistency.
+keywords:
+  - computer vision
+  - camera control
+  - image quality assessment
+  - multi-camera imaging
+  - simulation
+  - Android

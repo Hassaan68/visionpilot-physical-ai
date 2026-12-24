@@ -13,7 +13,6 @@
   <a href="https://github.com/Hassaan68/visionpilot-physical-ai/actions/workflows/ci.yml">
     <img src="https://github.com/Hassaan68/visionpilot-physical-ai/actions/workflows/ci.yml/badge.svg" alt="CI Status"/>
   </a>
-  <a href="https://m8ven.ai/mcp/hassaan68/30days-of-agentic-ai?s=docs" rel="noopener"><img src="https://m8ven.ai/badge/mcp/hassaan68/30days-of-agentic-ai" alt="M8ven Score" height="20"></a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-0284c7.svg" alt="License: MIT"/>
   </a>

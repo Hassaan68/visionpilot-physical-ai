@@ -13,12 +13,14 @@
   <a href="https://github.com/Hassaan68/visionpilot-physical-ai/actions/workflows/ci.yml">
     <img src="https://github.com/Hassaan68/visionpilot-physical-ai/actions/workflows/ci.yml/badge.svg" alt="CI Status"/>
   </a>
+  <a href="https://m8ven.ai/mcp/hassaan68/30days-of-agentic-ai?s=docs" rel="noopener"><img src="https://m8ven.ai/badge/mcp/hassaan68/30days-of-agentic-ai" alt="M8ven Score" height="20"></a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-0284c7.svg" alt="License: MIT"/>
   </a>
   <a href="https://doi.org/10.5281/zenodo.25510787">
     <img src="https://zenodo.org/badge/github/1501425951.svg" alt="DOI"/>
   </a>
+  
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12"/>
   <img src="https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/LangGraph-StateGraph-6366f1" alt="LangGraph"/>
